@@ -77,8 +77,17 @@ int main(void) {
                 int incidentes;
 
                 printf("\n--- Registrar nuevo problema ---\n");
-                printf("Codigo: ");
-                leerLinea(codigo, sizeof(codigo));
+
+                /* Pedir codigo hasta que sea unico en la lista */
+                while (1) {
+                    printf("Codigo: ");
+                    leerLinea(codigo, sizeof(codigo));
+                    if (buscarPorCodigo(&lista, codigo) != NULL) {
+                        printf("Ya existe un problema con el codigo '%s'. Ingrese otro.\n", codigo);
+                    } else {
+                        break; /* codigo unico */
+                    }
+                }
 
                 printf("Descripcion: ");
                 leerLinea(descripcion, sizeof(descripcion));
@@ -92,7 +101,8 @@ int main(void) {
                     guardarEnArchivo(&lista); /* se persiste de inmediato */
                     printf("Problema registrado correctamente.\n");
                 } else {
-                    printf("Ya existe un problema con el codigo '%s'.\n", codigo);
+                    /* Esto no deberia ocurrir porque validamos antes, pero lo manejamos */
+                    printf("Error: no se pudo registrar el problema con el codigo '%s'.\n", codigo);
                 }
                 break;
             }

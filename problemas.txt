@@ -1,0 +1,5 @@
+1234|Falla la conexi¢n con el servidor del internet|4|Servidores|Reiniciar el servidor|Llamar a mantenimiento y hacer un an lisis completo|Resuelto
+5678|Las computadoras no se encienden|6|Desconocida|Sin definir|Sin definir|Pendiente
+PRB-001|Error de autenticacion|10|Configuracion incorrecta del servidor|Sin definir|Sin definir|Pendiente
+COD1|Descripcion uno|1|Desconocida|Sin definir|Sin definir|Pendiente
+COD2|Descripcion dos|2|Desconocida|Sin definir|Sin definir|Pendiente
